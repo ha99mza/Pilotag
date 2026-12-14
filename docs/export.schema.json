@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pilotage-gpt:export:1",
+  "title": "Essai Pilotage GPT-9803 version 1",
+  "type": "object",
+  "required": ["schemaVersion", "testId", "objectId", "startedAt", "finishedAt", "status", "verdict", "steps", "samples"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "testId": {"type": "string", "minLength": 1},
+    "objectId": {"type": "string", "minLength": 1, "maxLength": 128},
+    "startedAt": {"type": "string", "format": "date-time"},
+    "finishedAt": {"type": ["string", "null"], "format": "date-time"},
+    "status": {"enum": ["STARTING", "RUNNING", "HOLD", "STOP_REQUESTED", "UNKNOWN", "COMPLETED", "INTERRUPTED", "INCOMPLETE"]},
+    "verdict": {"enum": ["PENDING", "PASS", "FAIL", "INCOMPLETE"]},
+    "model": {"type": "string"},
+    "serial": {"type": "string"},
+    "firmware": {"type": "string"},
+    "mode": {"enum": ["MANU", "AUTO"]},
+    "program": {"type": "string"},
+    "connectionMode": {"enum": ["USB", "RS-232"]},
+    "simulated": {"type": "boolean"},
+    "needsReconciliation": {"type": "boolean"},
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step", "verdict", "confirmedCurrentRun", "raw"],
+        "properties": {
+          "step": {"type": "integer", "minimum": 1, "maximum": 16},
+          "verdict": {"enum": ["PASS", "FAIL", "INCOMPLETE"]},
+          "confirmedCurrentRun": {"type": "boolean"},
+          "reportedVoltageV": {"type": ["number", "null"]},
+          "currentA": {"type": ["number", "null"]},
+          "resistanceOhm": {"type": ["number", "null"]},
+          "raw": {"type": "string"}
+        }
+      }
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["timestamp", "elapsedMs", "step", "voltageV", "quality"],
+        "properties": {
+          "timestamp": {"type": "string", "format": "date-time"},
+          "receivedAt": {"type": "string", "format": "date-time"},
+          "elapsedMs": {"type": "integer", "minimum": 0},
+          "step": {"type": ["integer", "null"], "minimum": 1, "maximum": 16},
+          "voltageV": {"type": ["number", "null"]},
+          "reportedVoltageV": {"type": ["number", "null"]},
+          "currentA": {"type": ["number", "null"]},
+          "resistanceOhm": {"type": ["number", "null"]},
+          "quality": {"enum": ["measured", "simulated", "unavailable", "unverified_voltage", "not_live"]},
+          "reason": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<RCC><qresource prefix="/">
+  <file>qml/Main.qml</file>
+  <file>qml/ActionButton.qml</file>
+  <file>qml/Card.qml</file>
+  <file>qml/Metric.qml</file>
+  <file>qml/TestPage.qml</file>
+  <file>qml/HistoryPage.qml</file>
+  <file>qml/SettingsPage.qml</file>
+  <file>qml/DiagnosticPage.qml</file>
+  <file>qml/VoltageChart.qml</file>
+  <file>qml/Format.js</file>
+  <file>data/commands.json</file>
+</qresource></RCC>
